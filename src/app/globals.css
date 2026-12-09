@@ -1,0 +1,79 @@
+:root {
+  --toolshop-grid-line: rgba(15, 35, 66, 0.06);
+  --toolshop-hairline: rgba(15, 35, 66, 0.1);
+}
+
+html,
+body {
+  padding: 0;
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+}
+
+.skip-link {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  z-index: 2000;
+  transform: translateY(-180%);
+  background: var(--mui-palette-background-paper, #fffdf7);
+  color: var(--mui-palette-text-primary, #1c1913);
+  border: 1px solid var(--mui-palette-divider, #e3d9c4);
+  border-radius: 4px;
+  padding: 9px 16px;
+  font: 600 13px/1.4 var(--font-sans, system-ui, sans-serif);
+  transition: transform 140ms ease;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+/* Fine hairline grid used on the editorial auth panel and hero blocks. */
+.toolshop-grid {
+  background-image:
+    linear-gradient(to right, var(--toolshop-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--toolshop-grid-line) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.toolshop-scroll-x {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+
+/* Restrained entry motion for page-level content. */
+@keyframes toolshop-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.toolshop-rise {
+  animation: toolshop-rise 420ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toolshop-rise {
+    animation: none;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
