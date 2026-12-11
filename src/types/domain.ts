@@ -1,14 +1,5 @@
 import { z } from "zod";
 
-/**
- * Runtime schemas for the Toolshop API v5 contract.
- *
- * The published OpenAPI document is the source of truth, but a few fields
- * returned by the live API are missing from it (notably `role` and `enabled`
- * on users). Those are modelled explicitly here and documented in
- * docs/api-notes.md.
- */
-
 export const brandSchema = z.object({
   id: z.string(),
   name: z.string(),
